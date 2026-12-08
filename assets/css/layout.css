@@ -1,0 +1,188 @@
+/* ==========================================================
+   Layout - Sistema de Control de Rescate y Adopción Animal
+   Estructura visual de las páginas (Flexbox, Grid y Media Queries).
+   Los colores y componentes vienen de ui-kit/style.css
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. Encabezado (Flexbox): logo a la izquierda y título al lado
+   ---------------------------------------------------------- */
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background-color: var(--color-superficie);
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* ----------------------------------------------------------
+   2. Barra de navegación (Flexbox): enlaces en fila
+   ---------------------------------------------------------- */
+.navegacion {
+    background-color: var(--color-primario);
+}
+
+.navegacion ul {
+    display: flex;
+    margin: 0;
+    padding: 0 16px;
+    list-style: none;
+}
+
+.navegacion a {
+    display: block;
+    padding: 12px 16px;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navegacion a:hover,
+.navegacion a:focus {
+    outline: none;
+    background-color: var(--color-primario-oscuro);
+}
+
+/* ----------------------------------------------------------
+   3. Dashboard (Grid): tres tarjetas de resumen en columnas
+   ---------------------------------------------------------- */
+.panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* ----------------------------------------------------------
+   4. Formulario
+   ---------------------------------------------------------- */
+/* Opciones de urgencia en fila; bajan de línea si no caben */
+.grupo-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0 0 16px;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.grupo-opciones legend {
+    padding: 0 6px;
+    font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   5. Tabla de casos
+   ---------------------------------------------------------- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla caption {
+    margin-bottom: 8px;
+    text-align: left;
+    color: var(--color-texto-suave);
+}
+
+.tabla th,
+.tabla td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th {
+    background-color: var(--color-fondo);
+}
+
+/* Los badges no se parten en dos líneas dentro de la tabla */
+.tabla .badge {
+    white-space: nowrap;
+}
+
+/* ----------------------------------------------------------
+   6. Pie de página
+   ---------------------------------------------------------- */
+.pie {
+    padding: 16px;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+.pie p {
+    margin: 0;
+}
+
+/* ----------------------------------------------------------
+   7. Puntos de ruptura (Media Queries)
+   ---------------------------------------------------------- */
+
+/* Tablet: el dashboard pasa de tres a dos columnas */
+@media (max-width: 1023px) {
+    .panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Móvil (< 768px) */
+@media (max-width: 767px) {
+    /* Logo arriba y título debajo, centrados */
+    .encabezado {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .encabezado h1 {
+        font-size: 1.25rem;
+    }
+
+    /* El menú de navegación se acomoda en vertical */
+    .navegacion ul {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .navegacion a {
+        text-align: center;
+        border-bottom: 1px solid var(--color-primario-oscuro);
+    }
+
+    /* Dashboard en una sola columna */
+    .panel {
+        grid-template-columns: 1fr;
+    }
+
+    /* La tabla se muestra como bloques, un caso debajo de otro,
+       para que no aparezca scroll horizontal */
+    .tabla thead {
+        display: none;
+    }
+
+    .tabla tr,
+    .tabla td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla tr {
+        padding: 8px 0;
+        border-bottom: 2px solid var(--color-borde);
+    }
+
+    .tabla td {
+        padding: 4px 0;
+        border-bottom: none;
+    }
+
+    /* El nombre de la columna se toma del atributo data-titulo */
+    .tabla td::before {
+        content: attr(data-titulo) ": ";
+        font-weight: 600;
+    }
+}

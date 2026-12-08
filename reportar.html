@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportar rescate - Control de Rescate y Adopción Animal</title>
+    <link rel="stylesheet" href="ui-kit/style.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
 </head>
 <body>
-    <header>
+    <header class="encabezado">
         <img src="assets/img/logo.svg" alt="Logo del refugio" width="80" height="80">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
     </header>
 
-    <nav>
+    <nav class="navegacion">
         <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="reportar.html">Reportar rescate</a></li>
@@ -19,22 +21,22 @@
         </ul>
     </nav>
 
-    <main>
+    <main class="contenedor">
         <section>
             <h2>Reportar ingreso de un animal rescatado</h2>
 
-            <article>
-                <h3>Datos del caso</h3>
+            <article class="tarjeta">
+                <h3 class="tarjeta-titulo">Datos del caso</h3>
 
                 <form action="rescates.html" method="get">
-                    <p>
-                        <label for="titulo">Título del caso o nombre provisional:</label>
-                        <input type="text" id="titulo" name="titulo" required>
+                    <p class="grupo-campo">
+                        <label class="etiqueta" for="titulo">Título del caso o nombre provisional:</label>
+                        <input class="campo" type="text" id="titulo" name="titulo" required>
                     </p>
 
-                    <p>
-                        <label for="categoria">Categoría:</label>
-                        <select id="categoria" name="categoria" required>
+                    <p class="grupo-campo">
+                        <label class="etiqueta" for="categoria">Categoría:</label>
+                        <select class="campo" id="categoria" name="categoria" required>
                             <option value="">Seleccione una categoría</option>
                             <option value="perros">Perros</option>
                             <option value="gatos">Gatos</option>
@@ -42,31 +44,27 @@
                         </select>
                     </p>
 
-                    <fieldset>
+                    <fieldset class="grupo-opciones">
                         <legend>Nivel de urgencia médica</legend>
-                        <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
-                        <label for="urgencia-alta">Alta</label>
-                        <input type="radio" id="urgencia-media" name="urgencia" value="media">
-                        <label for="urgencia-media">Media</label>
-                        <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
-                        <label for="urgencia-baja">Baja</label>
+                        <label><input type="radio" id="urgencia-alta" name="urgencia" value="alta" required> Alta</label>
+                        <label><input type="radio" id="urgencia-media" name="urgencia" value="media"> Media</label>
+                        <label><input type="radio" id="urgencia-baja" name="urgencia" value="baja"> Baja</label>
                     </fieldset>
 
-                    <p>
-                        <label for="descripcion">Descripción detallada del estado en que se encontró:</label>
-                        <br>
-                        <textarea id="descripcion" name="descripcion" rows="6" cols="50" required></textarea>
+                    <p class="grupo-campo">
+                        <label class="etiqueta" for="descripcion">Descripción detallada del estado en que se encontró:</label>
+                        <textarea class="campo" id="descripcion" name="descripcion" rows="6" required></textarea>
                     </p>
 
                     <p>
-                        <button type="submit">Registrar caso</button>
+                        <button class="btn btn-primario" type="submit">Registrar caso</button>
                     </p>
                 </form>
             </article>
         </section>
     </main>
 
-    <footer>
+    <footer class="pie">
         <p>Contacto: refugio@ejemplo.com</p>
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción Animal. Todos los derechos reservados.</p>
     </footer>
