@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio - Control de Rescate y Adopción Animal</title>
+    <link rel="stylesheet" href="ui-kit/style.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
 </head>
 <body>
-    <header>
+    <header class="encabezado">
         <img src="assets/img/logo.svg" alt="Logo del refugio" width="80" height="80">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
     </header>
 
-    <nav>
+    <nav class="navegacion">
         <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="reportar.html">Reportar rescate</a></li>
@@ -19,7 +21,7 @@
         </ul>
     </nav>
 
-    <main>
+    <main class="contenedor">
         <section>
             <h2>Bienvenida</h2>
             <p>Bienvenido al panel principal del refugio. Desde aquí puede reportar el ingreso de un animal rescatado y consultar los casos registrados.</p>
@@ -28,32 +30,34 @@
         <section>
             <h2>Resumen del refugio</h2>
 
-            <article>
-                <h3>Casos registrados</h3>
-                <p>5 casos en total.</p>
-            </article>
+            <div class="panel">
+                <article class="tarjeta">
+                    <h3 class="tarjeta-titulo">Casos registrados</h3>
+                    <p>5 casos en total.</p>
+                </article>
 
-            <article>
-                <h3>Casos por estado</h3>
-                <ul>
-                    <li>Rescatado: 2</li>
-                    <li>En Tratamiento: 2</li>
-                    <li>Adopción: 1</li>
-                </ul>
-            </article>
+                <article class="tarjeta">
+                    <h3 class="tarjeta-titulo">Casos por estado</h3>
+                    <ul class="tarjeta-datos">
+                        <li>Rescatado: 2</li>
+                        <li>En Tratamiento: 2</li>
+                        <li>Adopción: 1</li>
+                    </ul>
+                </article>
 
-            <article>
-                <h3>Casos por categoría</h3>
-                <ul>
-                    <li>Perros: 2</li>
-                    <li>Gatos: 2</li>
-                    <li>Fauna Silvestre: 1</li>
-                </ul>
-            </article>
+                <article class="tarjeta">
+                    <h3 class="tarjeta-titulo">Casos por categoría</h3>
+                    <ul class="tarjeta-datos">
+                        <li>Perros: 2</li>
+                        <li>Gatos: 2</li>
+                        <li>Fauna Silvestre: 1</li>
+                    </ul>
+                </article>
+            </div>
         </section>
     </main>
 
-    <footer>
+    <footer class="pie">
         <p>Contacto: refugio@ejemplo.com</p>
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción Animal. Todos los derechos reservados.</p>
     </footer>
