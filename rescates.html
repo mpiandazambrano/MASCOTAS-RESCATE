@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casos registrados - Control de Rescate y Adopción Animal</title>
+    <link rel="stylesheet" href="ui-kit/style.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
 </head>
 <body>
-    <header>
+    <header class="encabezado">
         <img src="assets/img/logo.svg" alt="Logo del refugio" width="80" height="80">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
     </header>
 
-    <nav>
+    <nav class="navegacion">
         <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="reportar.html">Reportar rescate</a></li>
@@ -19,14 +21,14 @@
         </ul>
     </nav>
 
-    <main>
+    <main class="contenedor">
         <section>
             <h2>Casos registrados</h2>
 
-            <article>
-                <h3>Listado de casos de rescate</h3>
+            <article class="tarjeta">
+                <h3 class="tarjeta-titulo">Listado de casos de rescate</h3>
 
-                <table>
+                <table class="tabla">
                     <caption>Casos de rescate registrados en el refugio</caption>
                     <thead>
                         <tr>
@@ -39,39 +41,39 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>C-001</td>
-                            <td>Canela</td>
-                            <td>Perros</td>
-                            <td>Alta</td>
-                            <td>En Tratamiento</td>
+                            <td data-titulo="Código">C-001</td>
+                            <td data-titulo="Título">Canela</td>
+                            <td data-titulo="Categoría">Perros</td>
+                            <td data-titulo="Urgencia"><span class="badge badge-alta">Alta</span></td>
+                            <td data-titulo="Estado"><span class="badge badge-estado">En Tratamiento</span></td>
                         </tr>
                         <tr>
-                            <td>C-002</td>
-                            <td>Gato del mercado</td>
-                            <td>Gatos</td>
-                            <td>Media</td>
-                            <td>Rescatado</td>
+                            <td data-titulo="Código">C-002</td>
+                            <td data-titulo="Título">Gato del mercado</td>
+                            <td data-titulo="Categoría">Gatos</td>
+                            <td data-titulo="Urgencia"><span class="badge badge-media">Media</span></td>
+                            <td data-titulo="Estado"><span class="badge badge-estado">Rescatado</span></td>
                         </tr>
                         <tr>
-                            <td>C-003</td>
-                            <td>Loro herido</td>
-                            <td>Fauna Silvestre</td>
-                            <td>Alta</td>
-                            <td>En Tratamiento</td>
+                            <td data-titulo="Código">C-003</td>
+                            <td data-titulo="Título">Loro herido</td>
+                            <td data-titulo="Categoría">Fauna Silvestre</td>
+                            <td data-titulo="Urgencia"><span class="badge badge-alta">Alta</span></td>
+                            <td data-titulo="Estado"><span class="badge badge-estado">En Tratamiento</span></td>
                         </tr>
                         <tr>
-                            <td>C-004</td>
-                            <td>Max</td>
-                            <td>Perros</td>
-                            <td>Baja</td>
-                            <td>Adopción</td>
+                            <td data-titulo="Código">C-004</td>
+                            <td data-titulo="Título">Max</td>
+                            <td data-titulo="Categoría">Perros</td>
+                            <td data-titulo="Urgencia"><span class="badge badge-baja">Baja</span></td>
+                            <td data-titulo="Estado"><span class="badge badge-estado">Adopción</span></td>
                         </tr>
                         <tr>
-                            <td>C-005</td>
-                            <td>Mishi</td>
-                            <td>Gatos</td>
-                            <td>Baja</td>
-                            <td>Rescatado</td>
+                            <td data-titulo="Código">C-005</td>
+                            <td data-titulo="Título">Mishi</td>
+                            <td data-titulo="Categoría">Gatos</td>
+                            <td data-titulo="Urgencia"><span class="badge badge-baja">Baja</span></td>
+                            <td data-titulo="Estado"><span class="badge badge-estado">Rescatado</span></td>
                         </tr>
                     </tbody>
                 </table>
@@ -79,7 +81,7 @@
         </section>
     </main>
 
-    <footer>
+    <footer class="pie">
         <p>Contacto: refugio@ejemplo.com</p>
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción Animal. Todos los derechos reservados.</p>
     </footer>
