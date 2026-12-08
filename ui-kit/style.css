@@ -1,0 +1,240 @@
+/* ==========================================================
+   UI Kit - Sistema de Control de Rescate y Adopción Animal
+   Librería de componentes reutilizables en CSS3 puro
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. Configuración del Design System
+   ---------------------------------------------------------- */
+
+/* Variables: paleta de colores corporativa y valores comunes */
+:root {
+    --color-primario: #2e7d32;
+    --color-primario-oscuro: #1b5e20;
+    --color-secundario: #37474f;
+    --color-secundario-oscuro: #263238;
+    --color-exito: #2e7d32;
+    --color-error: #c62828;
+    --color-error-oscuro: #8e0000;
+    --color-advertencia: #f9a825;
+
+    --color-texto: #212121;
+    --color-texto-suave: #546e7a;
+    --color-fondo: #f5f7f6;
+    --color-superficie: #ffffff;
+    --color-borde: #b0bec5;
+
+    --fuente-base: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --radio: 8px;
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --sombra-foco: 0 0 0 3px rgba(46, 125, 50, 0.35);
+}
+
+/* Regla general del modelo de cajas */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Tipografía base */
+body {
+    margin: 0;
+    font-family: var(--fuente-base);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    color: var(--color-secundario-oscuro);
+}
+
+/* ----------------------------------------------------------
+   2. Componentes
+   ---------------------------------------------------------- */
+
+/* --- Botones ---
+   .btn tiene lo común; cada variante solo cambia los colores */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    border-radius: var(--radio);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: var(--sombra-foco);
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+}
+
+.btn-primario:hover,
+.btn-primario:focus {
+    background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+    background-color: var(--color-superficie);
+    border-color: var(--color-secundario);
+    color: var(--color-secundario);
+}
+
+.btn-secundario:hover,
+.btn-secundario:focus {
+    background-color: var(--color-secundario);
+    color: #ffffff;
+}
+
+.btn-peligro {
+    background-color: var(--color-error);
+}
+
+.btn-peligro:hover,
+.btn-peligro:focus {
+    background-color: var(--color-error-oscuro);
+}
+
+/* --- Formularios --- */
+.grupo-campo {
+    margin-bottom: 16px;
+}
+
+.etiqueta {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+/* La misma clase sirve para input y select */
+.campo {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo::placeholder {
+    color: var(--color-texto-suave);
+}
+
+/* Sombreado al hacer clic en el campo */
+.campo:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: var(--sombra-foco);
+}
+
+/* --- Tarjetas (Cards) --- */
+.tarjeta {
+    padding: 20px;
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra);
+}
+
+.tarjeta > .tarjeta-titulo {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+}
+
+.tarjeta-datos {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Línea separadora entre datos, menos en el último */
+.tarjeta-datos li:not(:last-child) {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--color-fondo);
+}
+
+/* --- Alertas (Badges) --- */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Urgencia del caso */
+.badge-alta {
+    background-color: var(--color-error);
+}
+
+.badge-media {
+    background-color: var(--color-advertencia);
+    color: var(--color-texto);
+}
+
+.badge-baja {
+    background-color: var(--color-exito);
+}
+
+/* Estado del caso */
+.badge-estado {
+    background-color: var(--color-secundario);
+}
+
+/* ----------------------------------------------------------
+   3. Clases de apoyo para la página de demostración
+   ---------------------------------------------------------- */
+.contenedor {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.demo-seccion {
+    margin-bottom: 32px;
+}
+
+/* Fila flexible: los elementos bajan de línea si no caben */
+.demo-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Rejilla de tarjetas que se adapta al ancho disponible */
+.demo-rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+/* ----------------------------------------------------------
+   4. Diseño adaptable
+   ---------------------------------------------------------- */
+@media (max-width: 600px) {
+    /* En pantallas pequeñas los botones ocupan todo el ancho */
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

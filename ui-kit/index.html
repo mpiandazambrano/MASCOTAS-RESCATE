@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Kit - Control de Rescate y Adopción Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="contenedor">
+        <h1>UI Kit - Sistema de Control de Rescate y Adopción Animal</h1>
+        <p>Página de demostración de los componentes del Design System.</p>
+    </header>
+
+    <main class="contenedor">
+        <!-- Botones -->
+        <section class="demo-seccion">
+            <h2>Botones</h2>
+            <div class="demo-fila">
+                <button type="button" class="btn btn-primario">Botón primario</button>
+                <button type="button" class="btn btn-secundario">Botón secundario</button>
+                <button type="button" class="btn btn-peligro">Botón de peligro</button>
+            </div>
+        </section>
+
+        <!-- Formularios -->
+        <section class="demo-seccion">
+            <h2>Formularios</h2>
+            <form>
+                <div class="grupo-campo">
+                    <label class="etiqueta" for="nombre">Nombre provisional</label>
+                    <input class="campo" type="text" id="nombre" name="nombre" placeholder="Ej. Canela">
+                </div>
+                <div class="grupo-campo">
+                    <label class="etiqueta" for="categoria">Categoría</label>
+                    <select class="campo" id="categoria" name="categoria">
+                        <option value="">Seleccione una categoría</option>
+                        <option value="perros">Perros</option>
+                        <option value="gatos">Gatos</option>
+                        <option value="fauna-silvestre">Fauna Silvestre</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tarjetas -->
+        <section class="demo-seccion">
+            <h2>Tarjetas (Cards)</h2>
+            <div class="demo-rejilla">
+                <article class="tarjeta">
+                    <h3 class="tarjeta-titulo">Canela</h3>
+                    <ul class="tarjeta-datos">
+                        <li>Categoría: Perros</li>
+                        <li>Urgencia: <span class="badge badge-alta">Alta</span></li>
+                        <li>Estado: <span class="badge badge-estado">En Tratamiento</span></li>
+                    </ul>
+                    <button type="button" class="btn btn-primario">Ver caso</button>
+                </article>
+                <article class="tarjeta">
+                    <h3 class="tarjeta-titulo">Mishi</h3>
+                    <ul class="tarjeta-datos">
+                        <li>Categoría: Gatos</li>
+                        <li>Urgencia: <span class="badge badge-baja">Baja</span></li>
+                        <li>Estado: <span class="badge badge-estado">Rescatado</span></li>
+                    </ul>
+                    <button type="button" class="btn btn-primario">Ver caso</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Alertas -->
+        <section class="demo-seccion">
+            <h2>Alertas (Badges)</h2>
+            <h3>Urgencia del caso</h3>
+            <div class="demo-fila">
+                <span class="badge badge-alta">Alta</span>
+                <span class="badge badge-media">Media</span>
+                <span class="badge badge-baja">Baja</span>
+            </div>
+            <h3>Estado del caso</h3>
+            <div class="demo-fila">
+                <span class="badge badge-estado">Rescatado</span>
+                <span class="badge badge-estado">En Tratamiento</span>
+                <span class="badge badge-estado">Adopción</span>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
