@@ -6,3 +6,20 @@
 **Autor:** Miguel Pianda Zambrano
 
 Repositorio de la Actividad #1: diseño de la arquitectura lógica de un sistema para la gestión de casos en un refugio animal, trabajado con el modelo de ramas Gitflow.
+
+## Contenido
+
+| # | Documento | Descripción |
+|---|---|---|
+| 1 | [Análisis del problema](docs/01-analisis-del-problema.md) | Actores, requerimientos funcionales y no funcionales |
+| 2 | [Diagrama de casos de uso](docs/02-diagrama-casos-de-uso.md) | Interacciones del personal con la plataforma |
+| 3 | [Diagrama de clases UML](docs/03-diagrama-de-clases.md) | Objetos y relaciones bajo principios SOLID |
+| 4 | [Arquitectura general](docs/04-arquitectura-general.md) | Capas del sistema e integración con el flujo de versiones |
+| 5 | [Patrones de diseño](docs/05-patrones-de-diseno.md) | Singleton, Observer, Factory Method y MVC, con diagramas de clases y secuencia |
+| 6 | [Gitflow](docs/06-gitflow.md) | Justificación y estructura de ramas |
+
+## Ramas
+
+- `master`: versión estable.
+- `develop`: integración.
+- `feature/diseno-arquitectura`: avances de la Actividad #1.
