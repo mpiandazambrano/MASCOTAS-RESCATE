@@ -1,0 +1,69 @@
+<section>
+  <h2>Casos registrados</h2>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (casos(); as lista) {
+    <article class="tarjeta">
+      <h3 class="tarjeta-titulo">Listado de casos de rescate</h3>
+
+      <!-- Angular muestra los datos con {{ }} como texto: si un caso contiene
+           etiquetas HTML o scripts, no se ejecutan (prevención de XSS) -->
+      <table class="tabla">
+        <caption>
+          @if (conSesion()) {
+            Puede cambiar el estado de un caso o eliminarlo
+          } @else {
+            Inicie sesión para cambiar el estado de un caso o eliminarlo
+          }
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Título</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Urgencia</th>
+            <th scope="col">Estado</th>
+            @if (conSesion()) {
+              <th scope="col">Acción</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (caso of lista; track caso.id) {
+            <tr>
+              <td data-titulo="Título">{{ caso.titulo }}</td>
+              <td data-titulo="Descripción">{{ caso.descripcion }}</td>
+              <td data-titulo="Categoría">{{ caso.categoria }}</td>
+              <td data-titulo="Urgencia">
+                <span class="badge" [class]="'badge-' + caso.urgencia.toLowerCase()">{{ caso.urgencia }}</span>
+              </td>
+              <td data-titulo="Estado">
+                @if (conSesion()) {
+                  <select #estado class="campo" [attr.aria-label]="'Estado de ' + caso.titulo" (change)="cambiarEstado(caso, estado)">
+                    @for (opcion of estados; track opcion) {
+                      <option [value]="opcion" [selected]="opcion === caso.estado">{{ opcion }}</option>
+                    }
+                  </select>
+                } @else {
+                  <span class="badge badge-estado">{{ caso.estado }}</span>
+                }
+              </td>
+              @if (conSesion()) {
+                <td data-titulo="Acción">
+                  <button class="btn btn-peligro" type="button" [attr.aria-label]="'Eliminar ' + caso.titulo" (click)="eliminar(caso)">Eliminar</button>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr><td colspan="6">Todavía no hay casos registrados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </article>
+  } @else if (!error()) {
+    <p role="status">Cargando casos... La primera consulta puede tardar cerca de un minuto.</p>
+  }
+</section>
