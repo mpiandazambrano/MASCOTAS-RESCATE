@@ -1,0 +1,42 @@
+<section>
+  <h2>Reportar ingreso de un animal rescatado</h2>
+
+  <article class="tarjeta">
+    <h3 class="tarjeta-titulo">Datos del caso</h3>
+
+    <form [formGroup]="formulario" (ngSubmit)="registrar()">
+      <p class="grupo-campo">
+        <label class="etiqueta" for="titulo">Título del caso o nombre provisional:</label>
+        <input class="campo" type="text" id="titulo" formControlName="titulo" maxlength="100" required>
+      </p>
+
+      <p class="grupo-campo">
+        <label class="etiqueta" for="categoria">Categoría:</label>
+        <select class="campo" id="categoria" formControlName="categoria" required>
+          <option value="">Seleccione una categoría</option>
+          @for (categoria of categorias; track categoria) {
+            <option [value]="categoria">{{ categoria }}</option>
+          }
+        </select>
+      </p>
+
+      <fieldset class="grupo-opciones">
+        <legend>Nivel de urgencia médica</legend>
+        @for (urgencia of urgencias; track urgencia) {
+          <label><input type="radio" formControlName="urgencia" [value]="urgencia" required> {{ urgencia }}</label>
+        }
+      </fieldset>
+
+      <p class="grupo-campo">
+        <label class="etiqueta" for="descripcion">Descripción detallada del estado en que se encontró:</label>
+        <textarea class="campo" id="descripcion" formControlName="descripcion" rows="6" maxlength="1000" required></textarea>
+      </p>
+
+      @if (error()) {
+        <p class="mensaje-error" role="alert">{{ error() }}</p>
+      }
+
+      <button class="btn btn-primario" type="submit" [disabled]="formulario.invalid || enviando()">Registrar caso</button>
+    </form>
+  </article>
+</section>

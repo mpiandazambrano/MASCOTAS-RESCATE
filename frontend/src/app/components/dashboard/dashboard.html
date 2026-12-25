@@ -1,0 +1,39 @@
+<section>
+  <h2>Bienvenida</h2>
+  <p>Bienvenido al panel principal del refugio. Desde aquí puede reportar el ingreso de un animal rescatado y consultar los casos registrados.</p>
+</section>
+
+<section>
+  <h2>Resumen del refugio</h2>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  } @else if (resumen(); as r) {
+    <div class="panel">
+      <article class="tarjeta">
+        <h3 class="tarjeta-titulo">Casos registrados</h3>
+        <p>Total de casos: {{ r.total }}</p>
+      </article>
+
+      <article class="tarjeta">
+        <h3 class="tarjeta-titulo">Casos por estado</h3>
+        <ul class="tarjeta-datos">
+          @for (estado of r.estados; track estado.nombre) {
+            <li>{{ estado.nombre }}: {{ estado.total }}</li>
+          }
+        </ul>
+      </article>
+
+      <article class="tarjeta">
+        <h3 class="tarjeta-titulo">Casos por categoría</h3>
+        <ul class="tarjeta-datos">
+          @for (categoria of r.categorias; track categoria.nombre) {
+            <li>{{ categoria.nombre }}: {{ categoria.total }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  } @else {
+    <p role="status">Cargando datos... La primera consulta puede tardar cerca de un minuto.</p>
+  }
+</section>

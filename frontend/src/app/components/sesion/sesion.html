@@ -1,0 +1,29 @@
+<section>
+  <h2>Acceso del personal del refugio</h2>
+
+  <article class="tarjeta">
+    <h3 class="tarjeta-titulo">Iniciar sesión</h3>
+    <p>Para registrar, actualizar o eliminar casos debe iniciar sesión. Si es su primera vez, escriba sus datos y cree una cuenta.</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar('iniciarSesion')">
+      <p class="grupo-campo">
+        <label class="etiqueta" for="correo">Correo:</label>
+        <input class="campo" type="email" id="correo" formControlName="correo" autocomplete="username" required>
+      </p>
+
+      <p class="grupo-campo">
+        <label class="etiqueta" for="clave">Clave (mínimo 8 caracteres):</label>
+        <input class="campo" type="password" id="clave" formControlName="clave" autocomplete="current-password" required>
+      </p>
+
+      @if (error()) {
+        <p class="mensaje-error" role="alert">{{ error() }}</p>
+      }
+
+      <div class="acciones">
+        <button class="btn btn-primario" type="submit" [disabled]="formulario.invalid || enviando()">Iniciar sesión</button>
+        <button class="btn btn-secundario" type="button" [disabled]="formulario.invalid || enviando()" (click)="enviar('registrar')">Crear cuenta</button>
+      </div>
+    </form>
+  </article>
+</section>
