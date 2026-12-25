@@ -39,3 +39,10 @@
     padding: 10px 12px;
     white-space: nowrap;
 }
+
+/* El título no se parte a mitad de palabra en pantallas medianas */
+@media (min-width: 768px) {
+    .tabla td:first-child {
+        min-width: 100px;
+    }
+}
