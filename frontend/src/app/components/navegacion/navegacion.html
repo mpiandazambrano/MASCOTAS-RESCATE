@@ -1,0 +1,12 @@
+<nav class="navegacion">
+  <ul>
+    <li><a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a></li>
+    <li><a routerLink="/reportar" routerLinkActive="activo">Reportar rescate</a></li>
+    <li><a routerLink="/casos" routerLinkActive="activo">Casos registrados</a></li>
+    @if (auth.conSesion()) {
+      <li><a routerLink="/" (click)="auth.cerrarSesion()">Cerrar sesión</a></li>
+    } @else {
+      <li><a routerLink="/sesion" routerLinkActive="activo">Iniciar sesión</a></li>
+    }
+  </ul>
+</nav>

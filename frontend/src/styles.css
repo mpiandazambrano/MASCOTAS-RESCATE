@@ -1,0 +1,41 @@
+/* Estilos definidos en la Unidad 3: UI Kit y layout responsivo */
+@import '../../ui-kit/style.css';
+@import '../../assets/css/layout.css';
+
+/* Agregados para la aplicación */
+.navegacion a.activo {
+    background-color: var(--color-primario-oscuro);
+}
+
+.mensaje-error {
+    padding: 12px;
+    border-left: 4px solid var(--color-error);
+    background-color: var(--color-superficie);
+    color: var(--color-error);
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Los textos largos sin espacios no ensanchan la tabla */
+.tabla td {
+    overflow-wrap: anywhere;
+}
+
+/* El estado y el botón de la tabla se leen completos */
+.tabla .campo {
+    min-width: 175px;
+}
+
+.tabla .btn {
+    padding: 10px 12px;
+    white-space: nowrap;
+}
