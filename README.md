@@ -18,8 +18,13 @@ Repositorio de la Actividad #1: diseño de la arquitectura lógica de un sistema
 | 5 | [Patrones de diseño](docs/05-patrones-de-diseno.md) | Singleton, Observer, Factory Method y MVC, con diagramas de clases y secuencia |
 | 6 | [Gitflow](docs/06-gitflow.md) | Justificación y estructura de ramas |
 
+## Backend (Actividad #8)
+
+API REST con Node.js, Express y MongoDB. Las dependencias, las instrucciones de ejecución y las capturas de las pruebas están en [backend/README.md](backend/README.md).
+
 ## Ramas
 
 - `master`: versión estable.
 - `develop`: integración.
 - `feature/diseno-arquitectura`: avances de la Actividad #1.
+- `feature/backend-api`: servidor y base de datos de la Actividad #8.
