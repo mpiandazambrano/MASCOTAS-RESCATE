@@ -1,0 +1,43 @@
+# Despliegue automático en Render: crea el backend y el frontend desde este repositorio.
+# Cada push a develop vuelve a publicar los dos servicios.
+services:
+  # API REST (Node.js y Express)
+  - type: web
+    name: mascotas-rescate-api
+    runtime: node
+    plan: free
+    region: virginia
+    branch: develop
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /rescates
+    envVars:
+      - key: MONGODB_URI
+        sync: false          # secreto: se escribe en el panel de Render
+      - key: JWT_SECRET
+        generateValue: true  # Render genera la clave
+      - key: FRONTEND_URL
+        value: https://mascotas-rescate.onrender.com
+
+  # Aplicación Angular (sitio estático)
+  - type: web
+    name: mascotas-rescate
+    runtime: static
+    branch: develop
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/dist/frontend/browser
+    envVars:
+      - key: NODE_VERSION
+        value: 26.13.0
+    routes:
+      - type: rewrite        # las rutas de la SPA las resuelve Angular
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*             # solo se ejecutan scripts propios (prevención de XSS)
+        name: Content-Security-Policy
+        value: default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://mascotas-rescate-api.onrender.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
