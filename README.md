@@ -26,11 +26,13 @@ API REST con Node.js, Express y MongoDB. Las dependencias, las instrucciones de 
 
 Aplicación Angular conectada a la API. Los componentes, la ejecución local y las capturas están en [frontend/README.md](frontend/README.md).
 
-| Parte | Servicio |
-|---|---|
-| Base de datos | MongoDB Atlas |
-| Backend | Render (servicio web) |
-| Frontend | Render (sitio estático) |
+| Parte | Servicio | Dirección pública |
+|---|---|---|
+| Base de datos | MongoDB Atlas | No es pública |
+| Backend | Render (servicio web) | https://mascotas-rescate-api.onrender.com/rescates |
+| Frontend | Render (sitio estático) | https://mascotas-rescate.onrender.com |
+
+Con el plan gratuito, el backend se suspende cuando no se usa y la primera consulta puede tardar cerca de un minuto.
 
 ### Replicar el entorno desde cero
 
